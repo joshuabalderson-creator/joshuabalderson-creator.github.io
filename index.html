@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#141414" />
+    <meta
+      name="description"
+      content="Design a fence or gate with QP Fencing & Gates in Mandurah, Rockingham and the Peel, see it drawn, and get an indicative price."
+    />
+    <title>Design and price your fence or gate | QP Fencing & Gates</title>
+    <script type="module" crossorigin src="/assets/index-CFiUOtd1.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DEhxNeWs.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        function send() {
+          var root = document.getElementById("root");
+          var height = root ? Math.ceil(root.getBoundingClientRect().height) : 0;
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ source: "qp-fencing-quote", type: "resize", height: height }, "*");
+          }
+        }
+        window.addEventListener("load", send);
+        window.addEventListener("resize", send);
+        if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+        var ticks = 0;
+        var timer = setInterval(function () {
+          send();
+          ticks += 1;
+          if (ticks > 8) clearInterval(timer);
+        }, 400);
+      })();
+    </script>
+  </body>
+</html>
