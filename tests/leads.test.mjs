@@ -222,10 +222,27 @@ test("the served bundle saves before the Meta Lead event and keeps the pixel id"
   assert.equal(quote.includes("Also email us a copy"), true);
   assert.equal(quote.includes("Email us instead"), true);
   assert.equal(bundle.includes("4457980074442085"), true);
+  assert.equal(
+    bundle.includes("function Ut(e,t){typeof window<`u`&&window.fbq&&(t?window.fbq(`track`,e,t):window.fbq(`track`,e))}"),
+    true,
+  );
+  assert.equal(
+    bundle.includes("function qpTrackCustom(e,t){typeof window<`u`&&window.fbq&&(t?window.fbq(`trackCustom`,e,t):window.fbq(`trackCustom`,e))}"),
+    true,
+  );
+  assert.equal(bundle.includes("Ut(`Lead`,qpLead(e))"), true);
+  assert.equal(bundle.includes("qpTrackCustom(`DownloadQuote`,qpDesigns(e))"), true);
+  assert.equal(bundle.includes("Ut(`AddToCart`,qpDesigns([a.current.design]))"), true);
+  assert.equal(bundle.includes("Ut(`InitiateCheckout`,qpDesigns((t.project||[]).map(e=>e&&e.design).filter(Boolean)))"), true);
+  assert.equal(bundle.includes("qpTrackCustom(`CopyQuoteSummary`,qpDesigns(e.map(e=>e.design)))"), true);
+  assert.equal(bundle.includes("Ut(`Contact`,{content_name:`Call us`})"), true);
+  assert.equal(bundle.includes("Ut(`Contact`,{content_name:t})"), true);
+  assert.equal(quote.includes("qpTrackCustom(`Lead`"), false);
+  assert.equal(quote.includes("Ut(`Lead`,qpLead(e))"), true);
   for (const page of [html, fallback]) {
     assert.equal(page.includes("AW-18632237562"), true);
     assert.equal(page.includes("allow_enhanced_conversions: true"), true);
     assert.equal(page.includes("/assets/qp-leads.js?v=lead-save"), true);
-    assert.equal(page.includes("/assets/index-BMcqrGh1.js?v=lead-save"), true);
+    assert.equal(page.includes("/assets/index-BMcqrGh1.js?v=pixel-funnel"), true);
   }
 });
